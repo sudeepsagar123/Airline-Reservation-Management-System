@@ -2,7 +2,7 @@
 
 A MySQL database for managing flight schedules, passenger bookings, seat assignments, payments and checked baggage. The project uses **8 related tables** and **30 SQL exercises** to explore how reservations work and how an airline can report on them.
 
-**[Open the 27-page project report](./Airline-Reservation-System.pdf)** · [Database design](#database-design) · [MySQL setup](#mysql-setup) · [All 30 exercises](#all-30-exercises) · [Troubleshooting](#troubleshooting)
+**[Open the 27-page project report](./Airline-Reservation-System.pdf)** · [Database design](#database-design) · [MySQL setup](#mysql-setup) · [All 30 exercises](#all-30-exercises)
 
 ## How a reservation works
 
@@ -170,12 +170,3 @@ Pages 25–27 define reusable reports. After creating the procedures, run any of
 | 28 | `CALL highest_paid_fare(101);` | Asha Rao paid the highest fare on flight 101 at ₹12,000. |
 | 29 | `CALL flight_passengers(107);` | Delhi to Kolkata with 0 distinct passengers. Flight 101 returns 3. |
 | 30 | `CALL passenger_trip_details(1);` | 5 rows covering 4 bookings, with payment and baggage details. Booking 201 has two bags. |
-
-## Troubleshooting
-
-| MySQL error | What to check |
-| --- | --- |
-| `1064` — SQL syntax | If the command starts with a row such as `(205, ...)`, copy the complete statement beginning with `INSERT INTO Booking` and include `VALUES`. Check the spelling of `FOREIGN KEY`. |
-| `1824` — Cannot open a referenced table | Run `SELECT DATABASE();` and `SHOW TABLES;`. Create `Passenger`, `Flight` and `Seat` before `Booking`. |
-| `1452` — Foreign key check failed | Run `SELECT booking_id FROM Booking ORDER BY booking_id;`. The sample payments and bags reference bookings from 201 to 213. Insert any missing parent records first. |
-| `1062` — Duplicate entry | Check whether a previous insert succeeded before running it again. Each booking ID and each assigned seat ID must be unique. |
